@@ -1347,6 +1347,10 @@ static void player_task(void *pvParameters) {
               // ESP_LOGI(TAG, "got pcm chunk with size %d",
               // chnk->fragment->size);
             }
+            // FIX: xQueueReceive() above can time out and leave chnk NULL
+            if (chnk == NULL) {
+              continue;
+            }
 
             fragment = chnk->fragment;
             p_payload = fragment->payload;
